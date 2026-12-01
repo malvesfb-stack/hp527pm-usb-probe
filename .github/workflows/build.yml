@@ -30,7 +30,38 @@ jobs:
 
       - name: Extract Android project
         run: unzip -q HP527pmUsbProbe_source.zip -d .
+    
+      - name: Fix Java and Kotlin compatibility
+        run: |
+          cat > HP527pmUsbProbe/app/build.gradle.kts <<'EOF'
+          plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+          }
 
+          android {
+              namespace = "com.example.hp527pmprobe"
+              compileSdk = 35
+
+              defaultConfig {
+                  applicationId = "com.example.hp527pmprobe"
+                  minSdk = 26
+                  targetSdk = 35
+                  versionCode = 1
+                  versionName = "0.1-readonly"
+              }
+
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          EOF
+          
       - name: Build debug APK
         run: gradle -p HP527pmUsbProbe assembleDebug
 
