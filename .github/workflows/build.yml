@@ -42,7 +42,11 @@ jobs:
           android {
               namespace = "com.example.hp527pmprobe"
               compileSdk = 35
-
+             
+              buildFeatures {
+                  buildConfig = true
+              }
+              
               defaultConfig {
                   applicationId = "com.example.hp527pmprobe"
                   minSdk = 26
